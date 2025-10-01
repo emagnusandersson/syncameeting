@@ -89,7 +89,7 @@ app.eliminateDuplicates=function(arr) {
   return out;
 }
 app.arrArrange=function(arrV,arrI){
-  var arrNew=[]; if(typeof arrV=='String') arrNew='';
+  var arrNew=[]; if(typeof arrV=='string') arrNew='';
   //for(var i=0;i<arrI.length;i++){    arrNew.push(arrV[arrI[i]]);    }
   for(var i=0;i<arrI.length;i++){    arrNew[i]=arrV[arrI[i]];    }
   return arrNew;
@@ -210,7 +210,7 @@ app.isNumber=function(n) { return !isNaN(parseFloat(n)) && isFinite(n);}
 app.sign=function(val){if(val<0) return -1; else if(val>0) return 1; else return 0;}
 
 
-app.bound=function(value, opt_min, opt_max) {
+app.clamp=function(value, opt_min, opt_max) {
   if (opt_min != null) value = Math.max(value, opt_min);
   if (opt_max != null) value = Math.min(value, opt_max);
   return value;
@@ -247,7 +247,7 @@ app.b64UrlDecode=function(b64UrlString, boUint8Array=false){  // boUint8Array==t
 }
 
 
-app.parseQS2=function(qs){
+app.parseQS=function(qs){
   var objQS={}, objTmp=new URLSearchParams(qs);
   for(const [name, value] of objTmp) {  objQS[name]=value;  }
   return objQS;

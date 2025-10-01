@@ -409,8 +409,10 @@ app.reqDataDelete=async function(){  //
   var {req, res}=this, {objQS, uSite, siteName}=req;
 
   if(boDbgUseGetForFBAPI){
-    if(req.method=='GET'){ var objUrl=url.parse(req.url), qs=objUrl.query||'', strData=qs; } 
-    else {res.outCode(400, "Get request wanted"); return; }
+    if(req.method=='GET'){
+      //var objUrl=url.parse(req.url), qs=objUrl.query||'', strData=qs;
+      var objUrl=new URL('http://trash.com'+req.url), strData=objUrl.search.slice(1);
+    } else {res.outCode(400, "Get request wanted"); return; }
   }else {
     if(req.method=='POST'){
       //var strData=await app.getPost.call(this, req);
@@ -460,8 +462,10 @@ app.reqDeAuthorize=async function(){  //
   var {req, res}=this, {objQS, uSite, site}=req, {siteName}=site
 
   if(boDbgUseGetForFBAPI){
-    if(req.method=='GET'){ var objUrl=url.parse(req.url), qs=objUrl.query||'', strData=qs; } 
-    else {res.outCode(400, "Get request wanted"); return; }
+    if(req.method=='GET'){
+      //var objUrl=url.parse(req.url), qs=objUrl.query||'', strData=qs;
+      var objUrl=new URL('http://trash.com'+req.url), strData=objUrl.search.slice(1);
+    } else {res.outCode(400, "Get request wanted"); return; }
   }else {
     if(req.method=='POST'){
       //var strData=await app.getPost.call(this, req);
@@ -753,7 +757,7 @@ var writeMessTextOfMultQuery=function(Sql, err, results){
   if(err){
     StrMess.push(`err.index: ${err.index}, err: ${err}`);
     if(nSql==nResults){
-      var tmp=Sql.slice(bound(err.index-1,0,nSql), bound(err.index+2,0,nSql)),  sql=tmp.join('\n');
+      var tmp=Sql.slice(clamp(err.index-1,0,nSql), clamp(err.index+2,0,nSql)),  sql=tmp.join('\n');
       StrMess.push('Since "Sql" and "results" seem correctly aligned (has the same size), then 3 queries are printed (the preceding, the indexed, and following query (to get a context)):\n'+sql); 
     }
     console.log(StrMess.join('\n'));
